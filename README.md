@@ -62,6 +62,15 @@ Avalonia-Todo/
 - 顺序执行命令可能修改系统或文件，请在执行前确认每条命令的含义与目标路径；因误执行命令造成的损失由操作者自行承担。
 - 第三方软件与商标版权归各自权利人所有。
 
-## 许可
 
-本仓库源码默认保留所有权利（All Rights Reserved）。欢迎学习、参考与交流；未经作者书面许可，请勿整体转载、二次发布或用于商业用途。
+<!-- SCREENSHOTS:START -->
+## 界面预览
+
+![待办任务与顺序执行](docs/screenshots/01-main.png)
+
+<!-- SCREENSHOTS:END -->
+
+## 许可
+本项目基于 [MIT License](LICENSE) 开源，版权所有 © 2026 RiceFlyme。
+
+> 第三方组件（如 Avalonia 等 NuGet 依赖）遵循其各自许可证，具体以各依赖包内的 LICENSE 为准。
