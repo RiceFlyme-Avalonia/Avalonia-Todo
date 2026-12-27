@@ -1,0 +1,64 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:core="clr-namespace:Todo.Core;assembly=Todo"
+        xmlns:views="clr-namespace:Todo.Views"
+        x:Class="Todo.Views.MainWindow"
+        Title="待办事项"
+        Width="860" Height="560"
+        MinWidth="760" MinHeight="500"
+        Background="#EEF1F5"
+        FontFamily="微软雅黑" FontSize="13">
+
+  <Grid RowDefinitions="Auto,*,Auto,Auto" Margin="14" RowSpacing="10">
+
+    <!-- 顶部工具栏 -->
+    <Grid Grid.Row="0" ColumnDefinitions="Auto,Auto,*" ColumnSpacing="10">
+      <Button x:Name="btnAdd" Grid.Column="0" Classes="AccentButton" Content="添加待办" Padding="18,8" MinWidth="130" FontWeight="SemiBold"/>
+      <Button x:Name="btnRunSelected" Grid.Column="1" Classes="AccentButton" Content="顺序执行选中的待办" Padding="18,8" MinWidth="200" FontWeight="SemiBold"/>
+    </Grid>
+
+    <!-- 待办清单 -->
+    <ListBox Grid.Row="1" x:Name="lstTodos" SelectionMode="Single" MinHeight="120">
+      <ListBox.ContextMenu>
+        <ContextMenu Opening="OnTodoCtxOpening">
+          <MenuItem x:Name="ctxRun" Header="执行"/>
+          <MenuItem x:Name="ctxEdit" Header="编辑"/>
+          <MenuItem x:Name="ctxCopy" Header="复制"/>
+          <MenuItem x:Name="ctxUp" Header="上移"/>
+          <MenuItem x:Name="ctxDown" Header="下移"/>
+          <MenuItem x:Name="ctxDelete" Header="删除"/>
+        </ContextMenu>
+      </ListBox.ContextMenu>
+      <ListBox.ItemTemplate>
+        <DataTemplate x:DataType="core:TodoItem">
+          <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10" Margin="2,4">
+            <CheckBox Grid.Column="0" VerticalAlignment="Center" IsChecked="{Binding IsChecked}"/>
+            <StackPanel Grid.Column="1" Spacing="2">
+              <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+              <TextBlock Foreground="#646464" FontSize="12" Text="{Binding Desc}" TextWrapping="Wrap"/>
+            </StackPanel>
+          </Grid>
+        </DataTemplate>
+      </ListBox.ItemTemplate>
+    </ListBox>
+
+    <!-- 执行日志（只读） -->
+    <TextBox Grid.Row="2" x:Name="txtLog"
+             IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap"
+             MinHeight="150"
+             Background="#FFFFFF" FontSize="12"/>
+
+    <!-- 底部选择态 + 提示 -->
+    <Grid Grid.Row="3" ColumnDefinitions="Auto,Auto,Auto,*,Auto" ColumnSpacing="14" VerticalAlignment="Center">
+      <RadioButton x:Name="radAll" Grid.Column="0" Content="全选"/>
+      <RadioButton x:Name="radNone" Grid.Column="1" Content="全不选"/>
+      <RadioButton x:Name="radInv" Grid.Column="2" Content="反选"/>
+      <TextBlock x:Name="lblTip" Grid.Column="4" Foreground="#646464" VerticalAlignment="Center"/>
+    </Grid>
+
+    <!-- 嵌入式编辑器覆盖层：添加/编辑待办时全屏覆盖主窗口 -->
+    <Grid x:Name="editorOverlay" IsVisible="false" Grid.RowSpan="4" Background="#B3000000" ZIndex="20">
+      <ContentControl x:Name="editorHost" Margin="12"/>
+    </Grid>
+  </Grid>
+</Window>

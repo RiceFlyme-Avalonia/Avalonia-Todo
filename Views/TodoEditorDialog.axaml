@@ -1,0 +1,43 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Todo.Views.TodoEditorDialog"
+        Background="#EEF1F5"
+        FontFamily="微软雅黑" FontSize="13">
+
+  <Border Background="White" BorderBrush="#E6E8EC" BorderThickness="1" CornerRadius="12"
+          Margin="14" Padding="16" VerticalAlignment="Stretch" HorizontalAlignment="Stretch">
+
+    <Grid RowDefinitions="Auto,*,Auto" RowSpacing="12">
+
+      <!-- 功能选择：分类 + 功能联动 -->
+      <Grid Grid.Row="0" ColumnDefinitions="110,220,120,300" ColumnSpacing="10" VerticalAlignment="Center">
+        <TextBlock Grid.Column="0" Text="功能选择" VerticalAlignment="Center" FontWeight="SemiBold"/>
+        <ComboBox Grid.Column="1" x:Name="cmbCategory" MinHeight="28"/>
+        <ComboBox Grid.Column="2" x:Name="cmbFunc" MinHeight="28"/>
+        <TextBlock Grid.Column="3" Foreground="#8A8F98" FontSize="12" VerticalAlignment="Center"
+                   Text="切换分类/功能后，下方表单按对应类型显示。"/>
+      </Grid>
+
+      <!-- 表单区（按功能动态生成控件行） -->
+      <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+        <StackPanel x:Name="formPanel" Spacing="12" Margin="2"/>
+      </ScrollViewer>
+
+      <!-- 底部：名称 / 说明 / 操作 -->
+      <StackPanel Grid.Row="2" Spacing="10">
+        <Grid ColumnDefinitions="110,*" ColumnSpacing="10">
+          <TextBlock Grid.Column="0" Text="待办名称" VerticalAlignment="Center"/>
+          <TextBox Grid.Column="1" x:Name="txtName" PlaceholderText="待办名称（必填）"/>
+        </Grid>
+        <Grid ColumnDefinitions="110,*" ColumnSpacing="10">
+          <TextBlock Grid.Column="0" Text="简要说明" VerticalAlignment="Center"/>
+          <TextBox Grid.Column="1" x:Name="txtDesc" PlaceholderText="可自动生成，也可手工填写"/>
+        </Grid>
+        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10" HorizontalAlignment="Right">
+          <Button Grid.Column="1" x:Name="btnCancel" Classes="FlatButton" Content="取消" Padding="18,8" MinWidth="120"/>
+          <Button Grid.Column="2" x:Name="btnSave" Classes="AccentButton" Content="添加并返回待办事项" Padding="18,8" MinWidth="220" FontWeight="SemiBold"/>
+        </Grid>
+      </StackPanel>
+    </Grid>
+  </Border>
+</UserControl>
